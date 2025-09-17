@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tính số ngày trong tháng</title>
+</head>
+<body>
+<input type="number" min="1" max="12" id="number"/>
+<button onclick="add()">Tính số ngày</button>
+<p id="result"></p>
+<script>
+    function add() {
+        let number = parseInt(document.getElementById('number').value);
+        let resultText = "";
+        switch (number) {
+            case 1:
+            case 3:
+            case 5:
+            case 7:
+            case 8:
+            case 10:
+            case 12:
+                resultText = "Tháng " + number + " có 31 ngày";
+                break;
+            case 4:
+            case 6:
+            case 9:
+            case 11:
+                resultText = "Tháng " + number + " có 30 ngày";
+                break;
+            case 2:
+                resultText = "Tháng 2 có 28 ngày hoặc 29 ngày";
+                break;
+            default:
+                resultText = "Không có tháng " + number;
+        }
+        document.getElementById("result").innerText = resultText;
+    }
+</script>
+</body>
+</html>
