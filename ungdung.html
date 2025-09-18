@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e6edf2;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 40px;
+        }
+        .row{
+            display: flex;
+            align-items: center;
+            margin: 30px;
+        }
+        .label-text{
+            margin-left: 20px;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input {
+            display: none;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+<body>
+<div class="row">
+<label class="switch">
+    <input type="checkbox" id="good">
+    <span class="slider"></span>
+</label>
+    <span class="label-text">NGHIÊM TÚC</span>
+</div>
+<div class="row">
+    <label class="switch">
+        <input type="checkbox" id="cheap">
+        <span class="slider"></span>
+    </label>
+    <span class="label-text">KỶ LUẬT</span>
+</div>
+<div class="row">
+    <label class="switch">
+        <input type="checkbox" id="fast">
+        <span class="slider"></span>
+    </label>
+    <span class="label-text">THẾ GIỚI</span>
+</div>
+</body>
+<script>
+    const good = document.getElementById('good');
+    const cheap = document.getElementById('cheap');
+    const fast = document.getElementById('fast');
+    const switches = [good, cheap, fast];
+    let order = [];
+    switches.forEach(sw => {
+        sw.addEventListener("change", () => {
+            if (sw.checked) {
+                order.push(sw);
+            } else {
+                order = order.filter(s => s !== sw);
+            }
+
+            if (order.length > 2) {
+                const first = order.shift();
+                first.checked = false;
+            }
+        });
+    });
+</script>
+</html>
