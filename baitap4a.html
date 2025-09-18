@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tìm số lớn nhất</title>
+</head>
+<body>
+<div id="number">
+<input type="number" id="number1">
+<input type="number" id="number2">
+<input type="number" id="number3">
+</div>
+<button onclick="add()">So sánh</button>
+<p id="result"></p>
+<script>
+    function add() {
+    let a = parseInt(document.getElementById('number1').value);
+    let b = parseInt(document.getElementById('number2').value);
+    let c = parseInt(document.getElementById('number3').value);
+    let result = document.getElementById('result');
+    if (a>b){
+        if (a > c){
+            result.innerText = a + ' là số lớn nhất';
+        }else {
+            result.innerText = c + ' là số lớn nhất';
+        }
+    }else if (b >a){
+        if (b > c){
+            result.innerText = b + ' là số lớn nhất';
+        }else {
+            result.innerText = c + ' là số lớn nhất';
+        }
+    }
+    }
+    document.getElementById('number').addEventListener('keydown', function(event) {
+        if (event.key === 'Enter') {
+            add();
+        }
+    })
+</script>
+</body>
+</html>

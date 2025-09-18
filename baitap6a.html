@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<input type="number" id="sales" placeholder="Doanh số bán hàng (VNĐ)">
+<button onclick="add()">Tính hoa hồng nhận được</button>
+<p id="result"></p>
+</body>
+<script>
+    function add() {
+        let a = parseFloat(document.getElementById('sales').value);
+        let result = document.getElementById('result');
+        let b = 0;
+        if (a >= 50000000) {
+            b = a * 0.4;
+        }else if (a >= 40000000) {
+            b = a * 0.3;
+        }else if (a >= 30000000) {
+            b = a * 0.25;
+        }else if (a >= 15000000) {
+            b = a * 0.2;
+        }else {
+            b = a * 0.15;
+        }
+        result.innerText = 'Hoa hồng bạn nhận được' + b.toLocaleString() + ' VNĐ';
+    }
+</script>
+</html>

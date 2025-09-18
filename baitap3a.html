@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<input type="text" id="number" placeholder="Nhập số nguyên thôi nhé">
+<button onclick="add()">Kiểm tra</button>
+<p id="result"></p>
+<script>
+    function add() {
+        let number = parseInt(document.getElementById('number').value);
+        let result = document.getElementById('result');
+        if (isNaN(number)) {
+            result.textContent = 'Vui lòng nhập lại số hợp lệ';
+        }
+            else if (number === 0) {
+                result.textContent = 'Đây là số 0'
+            } else if (number < 0) {
+                result.innerText = number + ' nhỏ hơn không'
+            } else {
+                result.innerText = number + ' lớn hơn 0'
+            }
+        }
+        document.getElementById('number').addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                add();
+            }
+        });
+</script>
+</body>
+</html>
