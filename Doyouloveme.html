@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>You must love me</title>
+</head>
+<body>
+<h1 style="position: absolute; left: 200px; top: 100px">Do you love me?</h1>
+<input type="button" id="yes" value="Yes"
+       onclick="alert('You love me')"
+       style="position: absolute ; left: 200px; top: 180px;" ><br>
+<input type="button" id="no" value="No"
+       onclick="alert('Love cái con')"
+       style="position: absolute; left: 280px; top: 180px" ><br>
+</body>
+<script>
+    const noBtn=document.getElementById("no");
+    noBtn.onmouseover=function(){
+        const x = Math.floor(Math.random()*1400);
+        const y = Math.floor(Math.random()*600);
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+    }
+</script>
+</html>
