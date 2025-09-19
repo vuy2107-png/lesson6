@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập tổng hợp</title>
+</head>
+<body>
+<!-- bài 1 -->
+<input type="number" id="temp" placeholder="Đổi độ C sang độ F">
+<button onclick="doiNhietDo()">Đổi nhiệt độ</button>
+<p id="result"></p>
+
+<!-- bài 2 -->
+<input type="number" id="length" placeholder="Đổi mét sang feet">
+<button onclick="doiDoDai()">Đổi độ dài</button>
+<p id="ketqua"></p>
+
+<!-- bài 3 -->
+<input type="number" id="canh" placeholder="Nhập cạnh của hình vuông">
+<button onclick="dienTichVuong()">Tính diện tích hình vuông</button>
+<p id="square"></p>
+
+<!-- bài 4 -->
+<input type="number" id="chieudai" placeholder="Nhập chiều dài">
+<input type="number" id="chieurong" placeholder="Nhập chiều rộng">
+<button onclick="dienTichHCN()">Tính diện tích hình chữ nhật</button>
+<p id="rec"></p>
+
+<!-- bài 5 -->
+<input type="number" id="canha" placeholder="Nhập cạnh góc vuông a">
+<input type="number" id="canhb" placeholder="Nhập cạnh góc vuông b">
+<button onclick="dienTichTGV()">Tính diện tích tam giác vuông</button>
+<p id="giac"></p>
+
+<!-- bài 6 -->
+<p><strong>Giải phương trình bậc 1 (ax + b = 0)</strong></p>
+<input type="number" id="a1" placeholder="Nhập hệ số bậc 1">
+<input type="number" id="b1" placeholder="Nhập hệ số tự do">
+<button onclick="giaiPT()">Tìm x</button>
+<p id="tim"></p>
+
+<!-- bài 7 -->
+<p><strong>Giải phương trình bậc 2 (ax&sup2 + bx + c = 0)</strong></p>
+<input type="number" id="a2" placeholder="Nhập hệ số bậc 2">
+<input type="number" id="b2" placeholder="Nhập hệ số bậc 1">
+<input type="number" id="c2" placeholder="Nhập hệ số tự do">
+<button onclick="giaiPT2()">Tìm x</button>
+<p id="tim2"></p>
+
+<!-- bài 8 -->
+<input type="number" id="tuoi" placeholder="Nhập tuổi">
+<button onclick="kiemTraTuoi()">Kiểm tra</button>
+<p id="age"></p>
+
+<!-- bài 9 -->
+<input type="number" id="a3" placeholder="Cạnh a">
+<input type="number" id="b3" placeholder="Cạnh b">
+<input type="number" id="c3" placeholder="Cạnh c">
+<button onclick="camon()">Kiểm tra</button>
+<p id="kieu"></p>
+
+<!-- bài 10 -->
+<input type="number" id="dien" placeholder="Số điện bạn sử dụng">
+<button onclick="giaDien()">Tính tiền điện</button>
+<p id="nied"></p>
+
+<!-- bài 11 -->
+<input type="number" id="thue" placeholder="Số tiền bạn kiếm được">
+<button onclick="messi()">Tính thuế</button>
+<p id="messi"></p>
+
+<!-- bài 12 -->
+<input type="number" id="soTien" placeholder="Nhập số tiền (VNĐ)">
+<input type="number" id="laiXuat" placeholder="Lãi suất hàng tháng (%)">
+<input type="number" id="soThang" placeholder="Số tháng gửi">
+<button onclick="tinhLai()">Tính lãi</button>
+<p id="ronaldo"></p>
+<script>
+    // bài 1
+    function doiNhietDo() {
+        let c = parseFloat(document.getElementById("temp").value);
+        if (isNaN(c)) {
+            document.getElementById('result').innerText = "Vui lòng nhập số!";
+            return;
+        }
+        let f = c * 9 / 5 + 32;
+        document.getElementById('result').innerText = `${c}°C = ${f}°F`;
+    }
+
+    // bài 2
+    function doiDoDai() {
+        let m = parseFloat(document.getElementById("length").value);
+        if (isNaN(m) || m <= 0) {
+            document.getElementById('ketqua').innerText = "Vui lòng nhập số dương!";
+            return;
+        }
+        let ft = m * 3.2808;
+        document.getElementById('ketqua').innerText = `${m} mét = ${ft} feet`;
+    }
+
+    // bài 3
+    function dienTichVuong() {
+        let canh = parseFloat(document.getElementById("canh").value);
+        if (isNaN(canh) || canh <= 0) {
+            document.getElementById('square').innerText = "Cạnh phải > 0!";
+            return;
+        }
+        let area = canh * canh;
+        document.getElementById('square').innerText = `Diện tích hình vuông cạnh ${canh} = ${area} m²`;
+    }
+
+    // bài 4
+    function dienTichHCN() {
+        let dai = parseFloat(document.getElementById("chieudai").value);
+        let rong = parseFloat(document.getElementById("chieurong").value);
+        if (isNaN(dai) || isNaN(rong) || dai <= 0 || rong <= 0) {
+            document.getElementById('rec').innerText = "Chiều dài và rộng phải > 0!";
+            return;
+        }
+        let dientich = dai * rong;
+        if (dai > rong) {
+            document.getElementById('rec').innerHTML = `Diện tích HCN (${dai} x ${rong}) = ${dientich} m&sup2;`;
+        } else if (dai === rong) {
+            document.getElementById('rec').innerHTML = `Đây là hình vuông, diện tích = ${dientich} m&sup2;`;
+        } else {
+            document.getElementById('rec').innerText = "Chiều dài phải ≥ chiều rộng!";
+        }
+    }
+
+    // bài 5
+    function dienTichTGV() {
+        let a = parseFloat(document.getElementById("canha").value);
+        let b = parseFloat(document.getElementById("canhb").value);
+        if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) {
+            document.getElementById('giac').innerText = "Cạnh phải > 0!";
+            return;
+        }
+        let dt = (a * b) / 2;
+        document.getElementById('giac').innerText = `Diện tích tam giác vuông = ${dt}`;
+    }
+
+    // bài 6
+    function giaiPT() {
+        let a = parseFloat(document.getElementById("a1").value);
+        let b = parseFloat(document.getElementById("b1").value);
+        let kq = "";
+        if (isNaN(a) || isNaN(b)) {
+            kq = "Vui lòng nhập số!";
+        } else if (a === 0) {
+            if (b === 0) kq = "Phương trình có vô số nghiệm";
+            else kq = "Phương trình vô nghiệm";
+        } else {
+            let x = -b / a;
+            kq = `Nghiệm của phương trình: x = ${x}`;
+        }
+        document.getElementById('tim').innerText = kq;
+    }
+
+    // bài 7
+    function giaiPT2() {
+        let a2 = parseFloat(document.getElementById("a2").value);
+        let b2 = parseFloat(document.getElementById("b2").value);
+        let c2 = parseFloat(document.getElementById("c2").value);
+        let kq1 = "";
+
+        if (isNaN(a2) || isNaN(b2) || isNaN(c2)) {
+            kq1 = "Vui lòng nhập số";
+        } else if (a2 === 0) {
+            if (b2 === 0) {
+                kq1 = (c2 === 0) ? "Phương trình vô số nghiệm" : "Phương trình vô nghiệm";
+            } else {
+                let x = -c2 / b2;
+                kq1 = "Phương trình có 1 nghiệm là " + x;
+            }
+        } else {
+            let delta = b2 * b2 - 4 * a2 * c2;
+            if (delta > 0) {
+                let x1 = (-b2 + Math.sqrt(delta)) / (2 * a2);
+                let x2 = (-b2 - Math.sqrt(delta)) / (2 * a2);
+                kq1 = "Phương trình có 2 nghiệm là " + x1 + " và " + x2;
+            } else if (delta === 0) {
+                let x = -b2 / (2 * a2);
+                kq1 = "Phương trình có nghiệm kép là " + x;
+            } else {
+                kq1 = "Phương trình vô nghiệm";
+            }
+        }
+
+        document.getElementById('tim2').innerText = kq1;
+    }
+
+    // bài 8
+    function kiemTraTuoi() {
+        let n = parseInt(document.getElementById("tuoi").value);
+        let kq = "";
+        if (isNaN(n)) {
+            kq = 'Vui lòng nhập lại số tuổi';
+        }else if (n > 0 && n < 120) {
+            kq = `${n} là tuổi hợp lệ`;
+        }else {
+            kq = `${n} là tuổi không hợp lệ`;
+        }
+        document.getElementById('age').innerText = kq;
+    }
+
+    // bài 9
+    function camon(){
+        let a = parseFloat(document.getElementById("a3").value);
+        let b = parseFloat(document.getElementById("b3").value);
+        let c = parseFloat(document.getElementById("c3").value);
+        let result = ''
+        if ( isNaN(a) || isNaN(b) || isNaN(c)) {
+            result = 'Vui lòng nhập lại 3 cạnh'
+        }else if (a < 0 || b < 0 || c < 0) {
+            result = 'Không có cạnh nào là cạnh âm'
+        }
+        else if (a + b > c && b + c > a && a + c > b) {
+            result = `Đây là tam giác có 3 cạnh ${a},${b},${c}`;
+        }else {
+            result = '3 cạnh này không tạo ra được tam giác'
+        }
+        document.getElementById('kieu').innerText = result;
+    }
+
+    // bài 10
+    function giaDien() {
+        let kw = parseFloat(document.getElementById("dien").value);
+        let tien = 0;
+        if (isNaN(kw) || kw <= 0) {
+            document.getElementById('nied').innerText = 'Vui lòng nhập lại số điện';
+            return;
+        }
+        if (kw <= 50) {
+            tien = kw * 1678;
+        } else if (kw <= 100) {
+            tien = 50 * 1678 + (kw - 50) * 1734;
+        } else if (kw <= 200) {
+            tien = 50*1678 + 50*1734 + (kw-100)*2014;
+        } else if (kw <= 300) {
+            tien = 50*1678 + 50*1734 + 100*2014 + (kw-200)*2536;
+        } else if (kw <= 400) {
+            tien = 50*1678 + 50*1734 + 100*2014 + 100*2536 + (kw-300)*2834;
+        } else {
+            tien = 50*1678 + 50*1734 + 100*2014 + 100*2536 + 100*2834 + (kw-400)*2927;
+        }
+        document.getElementById('nied').innerText = `Số tiền điện phải trả: ${tien.toLocaleString()}đồng`;
+    }
+
+    // bài 11
+    function messi(){
+        let a = parseFloat(document.getElementById("thue").value);
+        let thue = 0;
+        if (isNaN(a) || a<0) {
+            document.getElementById('messi').innerText='Vui lòng nhập lại';
+            return;
+        }else if (a > 1000000000) {
+            thue = a * 0.5;
+        }else if (a > 500000000) {
+            thue = a * 0.45;
+        }else if (a > 300000000) {
+            thue = a * 0.35;
+        }else if (a > 100000000) {
+            thue = a * 0.25;
+        }else if (a > 50000000) {
+            thue = a * 0.15;
+        }else {
+            thue = a * 0.08;
+        }
+        document.getElementById('messi').innerText = `Số tiền bạn cần phải đóng thuế là ${thue}`;
+    }
+
+    // bài 12
+    function tinhLai() {
+        let goc = parseFloat(document.getElementById("soTien").value);
+        let laiThang = parseFloat(document.getElementById("laiXuat").value);
+        let thang = parseInt(document.getElementById("soThang").value);
+        let ketqua = "";
+
+        if (isNaN(goc) || isNaN(laiThang) || isNaN(thang) || goc <= 0 || thang <= 0) {
+            ketqua = "Vui lòng nhập các giá trị hợp lệ!";
+        } else {
+            // Lãi suất hàng tháng từ %
+            let r = laiThang / 100;
+            let soTienCuoi = goc * Math.pow((1 + r), thang);
+            let lai = soTienCuoi - goc;
+
+            ketqua = `Số tiền cuối kỳ: ${soTienCuoi.toLocaleString()} đ
+Lãi nhận được: ${lai.toLocaleString()} đ`;
+        }
+        document.getElementById("ronaldo").innerText = ketqua;
+    }
+</script>
+</body>
+</html>
