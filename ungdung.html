@@ -2,23 +2,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 08: Good-fast-cheap</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #e6edf2;
-            font-size: 24px;
+        .mb-2 {
+            margin-bottom: 2px;
+        }
+        span {
             font-weight: bold;
-            padding: 40px;
         }
-        .row{
-            display: flex;
-            align-items: center;
-            margin: 30px;
-        }
-        .label-text{
-            margin-left: 20px;
-        }
+
         .switch {
             position: relative;
             display: inline-block;
@@ -27,7 +20,9 @@
         }
 
         .switch input {
-            display: none;
+            opacity: 0;
+            width: 0;
+            height: 0;
         }
 
         .slider {
@@ -37,9 +32,9 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background-color: #ccc;
+            background: #ccc;
+            -webkit-transition: .4s;
             transition: .4s;
-            border-radius: 34px;
         }
 
         .slider:before {
@@ -50,8 +45,8 @@
             left: 4px;
             bottom: 4px;
             background-color: white;
+            -webkit-transition: .4s;
             transition: .4s;
-            border-radius: 50%;
         }
 
         input:checked + .slider {
@@ -59,52 +54,58 @@
         }
 
         input:checked + .slider:before {
+            -webkit-transform: translateX(26px);
+            -ms-transform: translateX(26px);
             transform: translateX(26px);
+        }
+
+        .slider.round {
+            border-radius: 34px;
+        }
+
+        .slider.round:before {
+            border-radius: 50%;
         }
     </style>
 </head>
 <body>
-<div class="row">
-<label class="switch">
-    <input type="checkbox" id="good">
-    <span class="slider"></span>
-</label>
-    <span class="label-text">NGHIÊM TÚC</span>
-</div>
-<div class="row">
-    <label class="switch">
-        <input type="checkbox" id="cheap">
-        <span class="slider"></span>
+<div class="mb-2">
+    <label for="good" class="switch">
+        <input type="checkbox" id="good" onclick="clickedButton(this);">
+        <span class="slider round"></span>
     </label>
-    <span class="label-text">KỶ LUẬT</span>
+    <span>Good</span>
 </div>
-<div class="row">
-    <label class="switch">
-        <input type="checkbox" id="fast">
-        <span class="slider"></span>
+<div class="mb-2">
+    <label for="cheap" class="switch">
+        <input type="checkbox" id="cheap" onclick="clickedButton(this);">
+        <span class="slider round"></span>
     </label>
-    <span class="label-text">THẾ GIỚI</span>
+    <span>Cheap</span>
 </div>
-</body>
+<div class="mb-2">
+    <label for="fast" class="switch">
+        <input type="checkbox" id="fast" onclick="clickedButton(this);">
+        <span class="slider round"></span>
+    </label>
+    <span>Fast</span>
+</div>
 <script>
-    const good = document.getElementById('good');
-    const cheap = document.getElementById('cheap');
-    const fast = document.getElementById('fast');
-    const switches = [good, cheap, fast];
-    let order = [];
-    switches.forEach(sw => {
-        sw.addEventListener("change", () => {
-            if (sw.checked) {
-                order.push(sw);
-            } else {
-                order = order.filter(s => s !== sw);
-            }
+    function clickedButton(e) {
+        let isGoodCheck = document.getElementById("good");
+        let isCheapCheck = document.getElementById("cheap");
+        let isFastCheck = document.getElementById("fast");
 
-            if (order.length > 2) {
-                const first = order.shift();
-                first.checked = false;
+        if (isGoodCheck.checked && isFastCheck.checked && isCheapCheck.checked) {
+            if (e.id == "good") {
+                isFastCheck.checked = false;
+            } else if (e.id == "cheap") {
+                isGoodCheck.checked = false;
+            } else {
+                isCheapCheck.checked = false;
             }
-        });
-    });
+        }
+    }
 </script>
+</body>
 </html>
