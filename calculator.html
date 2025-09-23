@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculator</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f5f5f5;
+        }
+        .calculator {
+            border: 5px solid black;
+            padding: 10px;
+            background: white;
+        }
+        #result {
+            width: 100%;
+            height: 50px;
+            font-size: 30px;
+            text-align: right;
+            margin-bottom: 10px;
+            color: blue;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 60px);
+            grid-gap: 10px;
+            justify-content: center;
+        }
+        button {
+            height: 50px;
+            font-size: 24px;
+            color: blue;
+            border: 1px solid gray;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="calculator">
+    <input type="text" id="result" disabled>
+    <div class="buttons">
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button onclick="press('+')">+</button>
+
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button onclick="press('-')">-</button>
+
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button onclick="press('*')">x</button>
+
+        <button onclick="clearResult()">C</button>
+        <button onclick="press('0')">0</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="press('/')">/</button>
+    </div>
+</div>
+
+<script>
+    function press(value) {
+        document.getElementById("result").value += value;
+    }
+    function clearResult() {
+        document.getElementById("result").value = "";
+    }
+    function calculate() {
+        let input = document.getElementById("result").value;
+        let operator;
+        if (input.includes("+")) operator = "+";
+        else if (input.includes("-")) operator = "-";
+        else if (input.includes("*")) operator = "*";
+        else if (input.includes("/")) operator = "/";
+
+        if (!operator) {
+            document.getElementById("result").value = "Error";
+            return;
+        }
+        let parts = input.split(operator);
+        let a = parseFloat(parts[0]);
+        let b = parseFloat(parts[1]);
+        let result;
+        if (operator === "+") {
+            result = a + b;
+        } else if (operator === "-") {
+            result = a - b;
+        } else if (operator === "*") {
+            result = a * b;
+        } else if (operator === "/") {
+            result = (b !== 0) ? a / b : "Lỗi chia 0";
+        }
+
+        document.getElementById("result").value = result;
+    }
+</script>
+</body>
+</html>
