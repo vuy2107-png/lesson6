@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Puzzle 2x2</title>
+    <style>
+        .puzzle {
+            display: grid;
+            grid-template-columns: 150px 150px;
+            grid-template-rows: 150px 150px;
+            gap: 2px;
+            margin: 20px;
+        }
+        .piece {
+            width: 150px;
+            height: 150px;
+            background-image: url("https://picsum.photos/id/237/300/300"); /* ảnh gốc */
+            background-size: 300px 300px; /* kích thước ảnh gốc */
+            cursor: pointer;
+            border: 1px solid #000;
+        }
+        #message {
+            font-size: 20px;
+            color: green;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<h2>Game Puzzle</h2>
+<div class="puzzle">
+    <div id="p1" class="piece" style="background-position: 0 0;" onclick="change1()"></div>
+    <div id="p2" class="piece" style="background-position: -150px 0;" onclick="change2()"></div>
+    <div id="p3" class="piece" style="background-position: 0 -150px;" onclick="change3()"></div>
+    <div id="p4" class="piece" style="background-position: -150px -150px;" onclick="change4()"></div>
+</div>
+<p id="message"></p>
+
+<script>
+    function change1() {
+        let p1 = document.getElementById("p1");
+        if (p1.style.backgroundPosition === "0px 0px") {
+            p1.style.backgroundPosition = "-150px -150px";
+        } else {
+            p1.style.backgroundPosition = "0px 0px";
+        }
+        checkWin();
+    }
+
+    function change2() {
+        let p2 = document.getElementById("p2");
+        if (p2.style.backgroundPosition === "-150px 0px") {
+            p2.style.backgroundPosition = "0px -150px";
+        } else {
+            p2.style.backgroundPosition = "-150px 0px";
+        }
+        checkWin();
+    }
+
+    function change3() {
+        let p3 = document.getElementById("p3");
+        if (p3.style.backgroundPosition === "0px -150px") {
+            p3.style.backgroundPosition = "-150px 0px";
+        } else {
+            p3.style.backgroundPosition = "0px -150px";
+        }
+        checkWin();
+    }
+
+    function change4() {
+        let p4 = document.getElementById("p4");
+        if (p4.style.backgroundPosition === "-150px -150px") {
+            p4.style.backgroundPosition = "0px 0px";
+        } else {
+            p4.style.backgroundPosition = "-150px -150px";
+        }
+        checkWin();
+    }
+
+    function checkWin() {
+        let p1 = document.getElementById("p1").style.backgroundPosition;
+        let p2 = document.getElementById("p2").style.backgroundPosition;
+        let p3 = document.getElementById("p3").style.backgroundPosition;
+        let p4 = document.getElementById("p4").style.backgroundPosition;
+
+        if (p1 === "0px 0px" &&
+            p2 === "-150px 0px" &&
+            p3 === "0px -150px" &&
+            p4 === "-150px -150px") {
+            document.getElementById("message").innerText = "🎉 Bạn đã thắng!";
+        } else {
+            document.getElementById("message").innerText = "";
+        }
+    }
+</script>
+</body>
+</html>
